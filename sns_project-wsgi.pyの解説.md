@@ -1,0 +1,5 @@
+- ひとことでいうと、asgi.pyと同様にDjangoを起動するためのデフォルトファイルです。
+- WSGI (Web Server Gateway Interface) 用のエントリーポイントです。
+- `application = get_wsgi_application()` で WSGI サーバーに渡す callable を生成します。
+- gunicorn や uWSGI のような同期型サーバーがこの `application` を使って Django を立ち上げます。
+- `asgi.py` と `wsgi.py` は役割が似ていますが、ASGI は非同期対応、WSGI は同期対応と考えてください。
