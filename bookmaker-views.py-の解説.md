@@ -99,3 +99,47 @@ Django のビュー関数で使う request は、「今この画面に来た HTT
 - output: JSON形式のユーザー名一覧
 - 使用DB: User
 - 使いどころ: 画面側のメンション補完。
+
+
+## 2. views.py で import している機能
+
+### 2-1. django.contrib.messages
+- 投稿成功・エラーなどのメッセージを画面に表示するための機能です。
+- 例: お題作成成功、削除失敗、ポイント不足など。
+
+### 2-2. django.contrib.auth.decorators.login_required
+- 関数に付けて、未ログインユーザーをログイン画面へ誘導するデコレーターです。
+- 例: ベット、投稿、返信、結果確定などの操作で使います。
+
+### 2-3. django.contrib.auth.models.User
+- Django の標準ユーザーモデルです。
+- 投稿者、ベットしたユーザー、公式ディーラーの作成・取得に使います。
+
+### 2-4. django.db.models.Prefetch
+- 関連データをまとめて取得するための機能です。
+- 返信や子返信を効率よく読み込む用途で使います。
+
+### 2-5. django.http.JsonResponse
+- Python の辞書やリストを JSON 形式で返すためのレスポンスです。
+- ユーザー候補一覧を AJAX 的に返すときに使います。
+
+### 2-6. django.shortcuts.get_object_or_404 / redirect / render
+- get_object_or_404: 指定したモデルのレコードを取得し、存在しなければ 404 を返します。
+- redirect: 別ページへ移動させます。
+- render: テンプレートを描画して HTML を返します。
+
+### 2-7. django.utils.timezone
+- 日時を Django のタイムゾーンに合わせて扱うための機能です。
+- お題の締切や日時比較に使います。
+
+### 2-8. django.urls.reverse
+- URL 名から実際の URL を生成するための機能です。
+- リダイレクト先の URL を組み立てるときに使います。
+
+### 2-9. .models からの import
+- アプリ内のデータベースモデルを読み込んでいます。
+- AccountProfile, Bet, Chat, Option, Reaction, Reply, Topic を使っています。
+
+### 2-10. .services からの import
+- ビューから分離した共通処理を呼び出しています。
+- お題作成、プロフィール取得、ランキング取得、ユーザーのベット履歴取得などを担当します。
