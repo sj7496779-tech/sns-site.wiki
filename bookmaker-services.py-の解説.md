@@ -50,3 +50,37 @@
 - output: Topic QuerySet
 - 使用DB: Topic
 - 使う場面: ユーザーの作成履歴表示。
+
+
+## 2. services.py で import している機能
+
+### 2-1. from __future__ import annotations
+- Python の型ヒントを将来の構文に合わせて解釈するための設定です。
+- 文字列型の注釈を扱いやすくします。
+
+### 2-2. datetime
+- Python 標準の日時型を扱うための機能です。
+- 日付・時刻の変換や返却に使います。
+
+### 2-3. Optional
+- 引数や戻り値が None になり得ることを型として表すためのものです。
+- 日時変換関数の戻り値を表すために使います。
+
+### 2-4. django.contrib.auth.models.User
+- Django 標準ユーザーを型や処理の対象として扱います。
+
+### 2-5. django.db.models.QuerySet
+- データベース検索結果を扱うための型です。
+- お題一覧やランキングなどのクエリ結果を表すために使います。
+
+### 2-6. django.utils.timezone
+- 現在時刻や日時比較を扱うための機能です。
+- 有効なお題の抽出などに使います。
+
+### 2-7. django.utils.dateparse.parse_datetime
+- 文字列の日付を datetime オブジェクトに変換するための機能です。
+- お題の締切日時を受け取る処理で使います。
+
+### 2-8. .models からの import
+- AccountProfile, Bet, Option, Topic を扱います。
+- プロフィール作成、ベット、選択肢作成、お題作成に使います。
