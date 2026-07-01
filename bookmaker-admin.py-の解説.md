@@ -7,7 +7,7 @@
   - Django の管理サイト機能です。
   - モデルを登録する `admin.site.register()` を使います。
 - `.models` からのモデルインポート
-  - `AccountProfile`, `Topic`, `Option`, `Bet`, `Chat`, `Reaction` を管理画面で使うために読み込みます。
+  - `AccountProfile`, `Topic`, `Option`, `Bet`, `Chat`, `Reaction`, `Reply` を管理画面で使うために読み込みます。
 
 ### 1-3. まとめ
 - admin.py はモデルを管理サイトに登録するだけの非常にシンプルなファイルです。
