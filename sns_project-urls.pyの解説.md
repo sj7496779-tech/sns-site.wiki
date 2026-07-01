@@ -1,0 +1,12 @@
+- プロジェクト全体の URL ルーティングを定義するファイルです。
+- ここでは以下のルートを設定しています。
+  - `admin/` → Django 管理画面
+  - `login/` → Django のログイン画面
+  - `logout/` → ログアウト処理
+  - `/` → `bookmaker` のトップ掲示板
+  - `api/users/` → ユーザー一覧 JSON を返す API
+  - `bookmaker/` 以下 → `bookmaker/urls.py` のルーティングをまとめる
+  - `create-chat/`, `chat/<int:chat_id>/delete/` → `bookmaker` の投稿操作
+- `include('bookmaker.urls')` を使うと、`bookmaker/urls.py` 内のパターンを `/bookmaker/` 以下に接続できます。
+- `settings.DEBUG` が True の場合のみ、`MEDIA_URL` によるメディアファイル配信を Django が直接行います。
+  - 開発環境では便利ですが、本番ではフロントエンドサーバーや CDN で配信するのが一般的です。
