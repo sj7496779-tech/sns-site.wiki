@@ -1,0 +1,5 @@
+- ひとことでいうと、Djangoを起動するために必要なデフォルトファイルです。
+- ASGI (Asynchronous Server Gateway Interface) 用のエントリーポイントです。
+- `application = get_asgi_application()` で ASGI サーバーに渡す callable を生成します。
+- このプロジェクトでは `asgi.py` があることで、将来 WebSocket や非同期機能を追加するときにもスムーズです。
+- ただし現状の構成では主に通常の HTTP リクエストを扱います。
